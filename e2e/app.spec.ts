@@ -52,6 +52,9 @@ test('an Academy exercise is validated by real Python', async ({ page }) => {
 
 test('accessibility: the shell and every window have no axe (WCAG 2.1 AA) violations', async ({ page }) => {
   await page.goto('/?start=desktop');
+  // Botanica mounts lazily (Suspense) now that it sits under Terraform OS; wait for its shell before scanning,
+  // otherwise axe can run before the chunk renders and report "No elements found for include".
+  await expect(page.locator('.mbar')).toBeVisible();
   await scan(page, '.mbar');
   await scan(page, '.dock');
   await scan(page, '.dicons');
