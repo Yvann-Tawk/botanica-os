@@ -163,8 +163,10 @@ export function SurveyView(v: SurveyVals & Handlers) {
                   {row.state === 'open' && (<circle cx="10" cy="10" r="7.5" fill="none" stroke="#6f7a63" strokeWidth="1.6"></circle>)}
                   {row.state === 'locked' && (<g><rect x="5" y="9" width="10" height="7.5" rx="1.5" fill="#46553a"></rect><path d="M7 9 V 7 A 3 3 0 0 1 13 7 V 9" fill="none" stroke="#6f7a63" strokeWidth="1.6"></path></g>)}
                 </svg>
-                <span className="ct" style={{ color: row.state === 'locked' ? '#8a8069' : '#ece6d6' }}>{row.name}</span>
-                <span className="mono" style={{ fontSize: '11.5px', color: '#a3a893' }}>{row.sub}</span>
+                <span className="ct" style={{ display: 'flex', flexDirection: 'column', gap: '1px', minWidth: 0 }}>
+                  <span style={{ color: row.state === 'locked' ? '#8a8069' : '#ece6d6' }}>{row.name}</span>
+                  <span className="mono" style={{ fontSize: '11.5px', color: '#a3a893', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.sub}</span>
+                </span>
               </button>
             ))}
             {panel.locked && panel.lockNote && (<p style={{ margin: '14px 4px 0', padding: '12px 14px', border: '1px dashed #5b6650', borderRadius: '10px', fontSize: '13px', color: '#cfd2c2', lineHeight: 1.5 }}>{panel.lockNote}</p>)}

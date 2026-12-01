@@ -199,7 +199,7 @@ export function Orbis({ active, journal: j, settings, onSettings, prefs, onPrefs
           <span className="tape" aria-hidden="true"></span>
           <p className="mono" style={{ margin: '0 0 6px', fontSize: '11.5px', color: '#8a6000' }}>Terraform OS · bulletin</p>
           <p className="disp" style={{ margin: '0 0 4px', fontSize: '20px', lineHeight: '1.15' }}>Four worlds charted</p>
-          <p style={{ margin: '0 0 14px', fontSize: '13px', color: '#63685c' }}>Botanica is open. Lithic, Aether &amp; Ironworks are terraforming.</p>
+          <p style={{ margin: '0 0 14px', fontSize: '13px', color: '#63685c' }}>Botanica and Lithic are open. Aether &amp; Ironworks are terraforming.</p>
           <button className="btn moss sm" style={{ width: '100%' }} onClick={() => openApp('orbis')}>Open Orbis Explorer</button>
         </div>
       </div>
